@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Management Consultoria & Contabilidad | Juan Carlos Ramos Gómez CPA – Santa Cruz, Bolivia</title>
+<link rel="icon" type="image/png" href="img/favicon.png"/>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.1/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+:root{
+  --ink:#0b1d22;
+  --p:#265962;
+  --pl:#2d8090;
+  --s:#d5d6d1;
+  --a:#545454;
+  --bg:#f4f7f6;
+  --w:#ffffff;
+  --border:#e2e8e7;
+  --dark:#111a1c;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;color:var(--a);background:var(--w);}
+a{text-decoration:none;}
+img{display:block;max-width:100%;}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--ink);transition:box-shadow .3s;isolation:isolate;}
+#nav.up{box-shadow:0 2px 28px rgba(0,0,0,.4);}
+.nav-c{max-width:1200px;margin:0 auto;padding:0 1.5rem;height:74px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;padding-right:1.75rem;border-right:1px solid rgba(213,214,209,.12);}
+.nav-logo img{height:52px;width:auto;filter:drop-shadow(0 0 12px rgba(11,29,34,.9)) drop-shadow(0 2px 4px rgba(0,0,0,.6));}
+.nav-links{display:flex;gap:2rem;}
+.nl{font-size:.85rem;font-weight:500;color:rgba(213,214,209,.7);position:relative;transition:color .25s;}
+.nl::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--s);transition:width .3s;}
+.nl:hover{color:var(--s);}
+.nl:hover::after{width:100%;}
+#burger{display:none;background:none;border:none;color:var(--s);font-size:1.2rem;cursor:pointer;padding:.4rem;}
+#mob{display:none;background:#071218;}
+#mob.on{display:block;}
+.ml{display:block;padding:.85rem 1.5rem;font-size:.875rem;color:rgba(213,214,209,.65);border-bottom:1px solid rgba(255,255,255,.04);transition:color .2s;}
+.ml:hover{color:var(--s);}
+
+/* BTNS */
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.6rem;border-radius:.45rem;font-weight:600;font-size:.875rem;letter-spacing:.015em;cursor:pointer;border:none;transition:all .25s;}
+.btn-p{background:var(--p);color:#fff;}
+.btn-p:hover{background:#1d4852;transform:translateY(-2px);box-shadow:0 8px 22px rgba(38,89,98,.4);}
+.btn-w{background:#fff;color:var(--p);}
+.btn-w:hover{background:var(--s);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.15);}
+.btn-g{background:rgba(213,214,209,.12);color:#fff;border:1px solid rgba(213,214,209,.25);}
+.btn-g:hover{background:rgba(213,214,209,.2);transform:translateY(-2px);}
+.btn-op{background:transparent;color:var(--p);border:2px solid var(--p);}
+.btn-op:hover{background:var(--p);color:#fff;transform:translateY(-2px);}
+.btn-sm{padding:.52rem 1.1rem;font-size:.78rem;}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .85rem;border-radius:9999px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;}
+.bt{background:rgba(38,89,98,.1);color:var(--p);border:1px solid rgba(38,89,98,.18);}
+.bw{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.22);}
+.bs{background:rgba(213,214,209,.15);color:var(--s);border:1px solid rgba(213,214,209,.28);}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.rvl{opacity:0;transform:translateX(-24px);transition:opacity .6s ease,transform .6s ease;}
+.rvr{opacity:0;transform:translateX(24px);transition:opacity .6s ease,transform .6s ease;}
+.rv.in,.rvl.in,.rvr.in{opacity:1;transform:none;}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--ink);display:flex;flex-direction:column;justify-content:center;padding-top:74px;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px);}
+.hero-inner{max-width:1200px;margin:0 auto;padding:4rem 1.5rem;display:grid;grid-template-columns:1fr;gap:3rem;align-items:center;position:relative;z-index:1;}
+@media(min-width:1040px){.hero-inner{grid-template-columns:1fr 1fr;}.hero-vis{display:block!important;}}
+.hero-tag{margin-bottom:1.1rem;}
+.hero-h1{font-size:clamp(2.4rem,4.5vw,3.75rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:1.1rem;}
+.hero-h1 span{color:var(--s);}
+.hero-p{font-size:1rem;color:rgba(213,214,209,.72);line-height:1.85;max-width:500px;margin-bottom:1.75rem;}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2.25rem;}
+.hero-nums{display:grid;grid-template-columns:repeat(3,1fr);}
+.hn{padding-right:1.25rem;}
+.hn+.hn{border-left:1px solid rgba(213,214,209,.14);padding-left:1.25rem;padding-right:0;}
+.hn-val{font-size:1.75rem;font-weight:800;color:#fff;line-height:1;}
+.hn-lab{font-size:.72rem;color:rgba(213,214,209,.5);margin-top:.2rem;}
+
+/* DASH CARD */
+.hero-vis{display:none;position:relative;padding:2rem 1rem 2rem 0;}
+.dash{background:#fff;border-radius:1.15rem;padding:1.65rem;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:flt 6s ease-in-out infinite;will-change:transform;}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.dash-hd{display:flex;align-items:center;gap:.65rem;margin-bottom:1.1rem;}
+.dash-ico{width:38px;height:38px;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center;}
+.dash-bars{display:flex;align-items:flex-end;gap:5px;height:76px;margin-bottom:.55rem;}
+.db{flex:1;border-radius:3px 3px 0 0;background:rgba(38,89,98,.18);}
+.db.hi{background:var(--p);}
+.dash-kpis{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;}
+.dk{padding:.6rem .7rem;background:var(--bg);border-radius:.45rem;}
+.dk-l{font-size:.62rem;color:rgba(84,84,84,.55);margin-bottom:.15rem;}
+.dk-v{font-weight:700;font-size:.875rem;color:var(--dark);}
+.df{position:absolute;background:#fff;border-radius:.65rem;padding:.55rem .85rem;box-shadow:0 6px 20px rgba(0,0,0,.12);display:flex;align-items:center;gap:.55rem;white-space:nowrap;}
+.df-i{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;}
+
+/* TRUST */
+.trust{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:#fff;padding:1.2rem 0;}
+.trust-in{max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1.25rem 3rem;}
+.ti{display:flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:600;color:var(--a);}
+.ti i{color:var(--p);font-size:.8rem;}
+
+/* QC */
+.qc{background:var(--p);padding:3rem 0;}
+.qc-in{max-width:1200px;margin:0 auto;padding:0 1.5rem;display:grid;grid-template-columns:1fr;gap:1.5rem;align-items:center;}
+@media(min-width:860px){.qc-in{grid-template-columns:280px 1fr;gap:2.5rem;}}
+.qc-t{color:#fff;font-size:1.3rem;font-weight:700;margin-bottom:.2rem;}
+.qc-s{color:rgba(213,214,209,.65);font-size:.85rem;}
+.qc-form{display:grid;grid-template-columns:1fr;gap:.65rem;}
+@media(min-width:600px){.qc-form{grid-template-columns:1fr 1fr 1.4fr auto;}}
+.qi{width:100%;padding:.7rem .9rem;background:rgba(255,255,255,.1);border:1px solid rgba(213,214,209,.22);border-radius:.4rem;color:#fff;font-family:'Inter',sans-serif;font-size:.85rem;transition:border .2s,background .2s;}
+.qi::placeholder{color:rgba(213,214,209,.45);}
+.qi:focus{outline:none;border-color:rgba(213,214,209,.55);background:rgba(255,255,255,.15);}
+.qc-ok{display:none;}
+.qc-ok-in{display:inline-flex;align-items:center;gap:.875rem;background:rgba(255,255,255,.1);border-radius:.65rem;padding:.875rem 1.25rem;}
+.spin{animation:sp .75s linear infinite;display:inline-block;}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* CONTAINER */
+.wrap{max-width:1200px;margin:0 auto;padding:0 1.5rem;}
+.sec{padding:5.5rem 0;}
+.sec-sm{padding:3.5rem 0;}
+
+/* SECTION HEADER */
+.sh{text-align:center;margin-bottom:3rem;}
+.sh h2{font-size:clamp(1.75rem,3.5vw,2.6rem);font-weight:700;color:var(--dark);font-family:'Playfair Display',serif;line-height:1.2;margin-bottom:.4rem;}
+.accent{width:44px;height:3px;background:var(--p);border-radius:2px;margin:.8rem auto;}
+.accent-l{width:44px;height:3px;background:var(--p);border-radius:2px;margin:.8rem 0;}
+.sh p{font-size:1rem;color:rgba(84,84,84,.8);max-width:500px;margin:.875rem auto 0;line-height:1.8;}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.35rem;}
+.sc{background:#fff;border:1px solid var(--border);border-radius:.875rem;padding:1.75rem;transition:all .3s;position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--p);transform:scaleY(0);transform-origin:top;transition:transform .35s;}
+.sc:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(38,89,98,.1);border-color:rgba(38,89,98,.12);}
+.sc:hover::before{transform:scaleY(1);}
+.sc-ico{width:48px;height:48px;border-radius:.65rem;background:rgba(38,89,98,.08);display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;transition:background .3s;}
+.sc-ico i{font-size:1.25rem;color:var(--p);transition:color .3s;}
+.sc:hover .sc-ico{background:var(--p);}
+.sc:hover .sc-ico i{color:#fff;}
+.sc h3{font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:.55rem;}
+.sc p{font-size:.845rem;color:rgba(84,84,84,.78);line-height:1.75;margin-bottom:.9rem;}
+.sc ul{list-style:none;}
+.sc ul li{display:flex;align-items:flex-start;gap:.45rem;font-size:.78rem;color:rgba(84,84,84,.7);margin-bottom:.3rem;}
+.sc ul li i{color:var(--p);margin-top:.1rem;flex-shrink:0;font-size:.75rem;}
+
+/* STATS */
+.stats{background:var(--p);padding:5rem 0;position:relative;overflow:hidden;}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;}
+.sb{text-align:center;padding:1.75rem 1rem;}
+.sb-ico{font-size:1.6rem;color:rgba(213,214,209,.4);margin-bottom:.875rem;}
+.sb-n{font-size:2.875rem;font-weight:800;color:#fff;line-height:1;}
+.sb-l{font-size:.85rem;font-weight:500;color:rgba(213,214,209,.65);margin-top:.4rem;}
+.sb-s{font-size:.72rem;color:rgba(213,214,209,.32);margin-top:.15rem;}
+
+/* ABOUT */
+.about-g{display:grid;grid-template-columns:1fr;gap:3.5rem;align-items:center;}
+@media(min-width:1040px){.about-g{grid-template-columns:1fr 1fr;}}
+.about-vis{border-radius:1.1rem;overflow:hidden;position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,var(--ink) 0%,var(--p) 100%);display:flex;align-items:center;justify-content:center;}
+.af{position:absolute;background:#fff;border-radius:.7rem;padding:.65rem 1rem;box-shadow:0 6px 20px rgba(0,0,0,.1);display:flex;align-items:center;gap:.55rem;}
+.cl li{display:flex;align-items:flex-start;gap:.65rem;font-size:.9rem;color:rgba(84,84,84,.88);line-height:1.6;margin-bottom:.65rem;}
+.cl li i{color:var(--p);margin-top:.12rem;flex-shrink:0;}
+
+/* PROCESS */
+.proc-wrap{max-width:740px;margin:0 auto;}
+.pi{display:flex;gap:1.5rem;padding-bottom:2.25rem;position:relative;}
+.pi-l{display:flex;flex-direction:column;align-items:center;}
+.pi-n{width:46px;height:46px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;flex-shrink:0;}
+.pi-line{width:2px;flex:1;background:linear-gradient(to bottom,rgba(38,89,98,.35),transparent);margin-top:.4rem;}
+.pi:last-child .pi-line{display:none;}
+.pi h3{font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:.45rem;padding-top:.6rem;}
+.pi p{font-size:.875rem;color:rgba(84,84,84,.8);line-height:1.78;}
+
+/* TESTIMONIALS */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.35rem;}
+.tc{background:#fff;border:1px solid var(--border);border-radius:.875rem;padding:1.6rem;transition:box-shadow .3s;}
+.tc:hover{box-shadow:0 10px 32px rgba(38,89,98,.09);}
+.tc-stars{display:flex;gap:.2rem;margin-bottom:.875rem;}
+.tc-stars i{color:#f59e0b;font-size:.8rem;}
+.tc-q{font-size:.875rem;color:rgba(84,84,84,.84);line-height:1.78;font-style:italic;margin-bottom:1.25rem;}
+.tc-a{display:flex;align-items:center;gap:.65rem;}
+.tc-av{width:38px;height:38px;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.75rem;flex-shrink:0;}
+.tc-n{font-weight:700;font-size:.82rem;color:var(--dark);}
+.tc-r{font-size:.72rem;color:rgba(84,84,84,.48);}
+
+/* PRICING */
+.price-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.35rem;max-width:980px;margin:0 auto;}
+.pc{background:#fff;border:2px solid var(--border);border-radius:1.1rem;padding:2.1rem;transition:all .3s;position:relative;}
+.pc:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(38,89,98,.09);}
+.pc.feat{background:var(--ink);border-color:var(--ink);}
+.pc-pop{position:absolute;top:1rem;right:1rem;background:var(--s);color:var(--p);font-size:.62rem;font-weight:700;padding:.22rem .65rem;border-radius:9999px;letter-spacing:.07em;text-transform:uppercase;}
+.pc-plan{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.65rem;}
+.pc-amt{font-size:2.6rem;font-weight:800;line-height:1;margin-bottom:.2rem;}
+.pc-per{font-size:.78rem;opacity:.55;margin-bottom:.875rem;}
+.pc-desc{font-size:.845rem;opacity:.7;margin-bottom:1.35rem;line-height:1.6;}
+.pc-feats{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.6rem;}
+.pc-feats li{display:flex;align-items:center;gap:.55rem;font-size:.82rem;}
+.pc-feats li.off{opacity:.3;}
+
+/* FAQ */
+.faq-wrap{max-width:700px;margin:0 auto;}
+.fi{border-bottom:1px solid var(--border);}
+.fq{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;font-weight:600;font-size:.9rem;cursor:pointer;color:var(--dark);transition:color .25s;gap:.75rem;}
+.fq:hover{color:var(--p);}
+.fi-ico{width:22px;height:22px;border-radius:50%;background:rgba(38,89,98,.09);display:flex;align-items:center;justify-content:center;color:var(--p);flex-shrink:0;transition:all .3s;}
+.fi-ico.on{background:var(--p);color:#fff;transform:rotate(45deg);}
+.fa{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;font-size:.875rem;color:rgba(84,84,84,.8);line-height:1.78;}
+.fa.on{max-height:260px;padding-bottom:1.15rem;}
+
+/* CONTACT */
+.contact-g{display:grid;grid-template-columns:1fr;gap:3.5rem;align-items:start;}
+@media(min-width:1040px){.contact-g{grid-template-columns:1fr 1.25fr;}}
+.ci{display:flex;align-items:flex-start;gap:.875rem;margin-bottom:1.25rem;}
+.ci-ico{width:42px;height:42px;border-radius:.55rem;background:rgba(38,89,98,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ci-ico i{color:var(--p);font-size:.85rem;}
+.ci h4{font-weight:700;font-size:.85rem;color:var(--dark);margin-bottom:.15rem;}
+.ci p{font-size:.845rem;color:rgba(84,84,84,.7);line-height:1.6;}
+.form-card{background:#fff;border-radius:1.1rem;padding:2.1rem;border:1px solid var(--border);}
+.fi2{width:100%;padding:.78rem .95rem;border:1.5px solid var(--border);border-radius:.45rem;font-size:.875rem;color:var(--dark);font-family:'Inter',sans-serif;transition:border .25s,box-shadow .25s;background:#fff;}
+.fi2:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(38,89,98,.07);}
+.fl{display:block;font-size:.76rem;font-weight:600;margin-bottom:.38rem;color:var(--a);}
+
+/* CTA */
+.cta-sec{background:var(--ink);padding:5rem 0;position:relative;overflow:hidden;text-align:center;}
+
+/* FOOTER */
+footer{background:#07131a;}
+.ft-main{max-width:1200px;margin:0 auto;padding:4.5rem 1.5rem 2.5rem;}
+.ft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:2.75rem;}
+.ft-logo{height:50px;width:auto;margin-bottom:1.1rem;}
+.ft-tag{font-size:.82rem;color:rgba(213,214,209,.4);line-height:1.8;margin-bottom:1.1rem;}
+.ft-soc{display:flex;gap:.45rem;}
+.fs{width:32px;height:32px;border-radius:.375rem;background:rgba(213,214,209,.07);display:flex;align-items:center;justify-content:center;font-size:.75rem;color:rgba(213,214,209,.48);transition:all .25s;}
+.fs:hover{background:var(--p);color:#fff;}
+.ft-h{font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--s);margin-bottom:1.15rem;}
+.ft-ul{list-style:none;display:flex;flex-direction:column;gap:.65rem;}
+.ft-ul a{font-size:.82rem;color:rgba(213,214,209,.42);transition:color .25s;}
+.ft-ul a:hover{color:rgba(213,214,209,.8);}
+.ft-ci{display:flex;align-items:flex-start;gap:.55rem;margin-bottom:.65rem;}
+.ft-ci i{color:var(--p);margin-top:.15rem;flex-shrink:0;font-size:.75rem;}
+.ft-ci span{font-size:.8rem;color:rgba(213,214,209,.42);line-height:1.6;}
+.nw{display:flex;margin-top:1rem;}
+.ni{flex:1;padding:.55rem .8rem;background:rgba(213,214,209,.05);border:1px solid rgba(213,214,209,.08);border-right:none;border-radius:.375rem 0 0 .375rem;color:rgba(213,214,209,.7);font-size:.78rem;font-family:'Inter',sans-serif;}
+.ni::placeholder{color:rgba(213,214,209,.28);}
+.ni:focus{outline:none;}
+.nb{padding:.55rem .875rem;background:var(--p);color:#fff;border:none;border-radius:0 .375rem .375rem 0;cursor:pointer;font-size:.78rem;transition:background .25s;}
+.nb:hover{background:var(--pl);}
+.ft-bot{max-width:1200px;margin:0 auto;padding:1.25rem 1.5rem;border-top:1px solid rgba(213,214,209,.05);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem;}
+.ft-copy{font-size:.75rem;color:rgba(213,214,209,.23);}
+.ft-leg{display:flex;gap:1.25rem;}
+.ft-leg a{font-size:.75rem;color:rgba(213,214,209,.23);transition:color .25s;}
+.ft-leg a:hover{color:rgba(213,214,209,.5);}
+
+/* FLOATS */
+.wa{position:fixed;bottom:1.75rem;left:1.75rem;z-index:50;width:48px;height:48px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(37,211,102,.45);transition:transform .25s;}
+.wa:hover{transform:scale(1.1);}
+#top-btn{position:fixed;bottom:1.75rem;right:1.75rem;z-index:50;width:40px;height:40px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;opacity:0;transform:translateY(10px);transition:all .3s;box-shadow:0 4px 14px rgba(38,89,98,.4);}
+#top-btn.on{opacity:1;transform:none;}
+#top-btn:hover{background:var(--ink);transform:translateY(-2px);}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.cur::after{content:'|';animation:blink .75s infinite;color:var(--s);}
+@keyframes by{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ── Scrollbar corporativo ── */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(38,89,98,.45);border-radius:9999px;}
+::-webkit-scrollbar-thumb:hover{background:var(--p);}
+::-webkit-scrollbar-corner{background:transparent;}
+*{scrollbar-width:thin;scrollbar-color:rgba(38,89,98,.45) transparent;}
+
+/* AURORA */
+@keyframes aurora{
+  from{background-position:50% 50%,50% 50%;}
+  to{background-position:350% 50%,350% 50%;}
+}
+.aurora{
+  position:absolute;inset:-10px;opacity:.5;pointer-events:none;
+  /* GPU layer propio — evita repaints del resto de la página */
+  transform:translateZ(0);
+  will-change:background-position;
+  background-image:
+    repeating-linear-gradient(100deg,#0b1d22 0%,#0b1d22 7%,transparent 10%,transparent 12%,#0b1d22 16%),
+    repeating-linear-gradient(100deg,#265962 10%,#31717f 15%,#1a5a68 20%,rgba(213,214,209,.6) 25%,#1a3f47 30%,#0f3540 35%,#265962 40%);
+  background-size:300%,200%;
+  background-position:50% 50%,50% 50%;
+  filter:blur(10px);
+  -webkit-mask-image:radial-gradient(ellipse at 75% 0%,black 10%,transparent 72%);
+  mask-image:radial-gradient(ellipse at 75% 0%,black 10%,transparent 72%);
+  animation:aurora 60s linear infinite;
+  /* ::after eliminado — background-attachment:fixed + mix-blend-mode causaban repaint total */
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-c">
+    <a href="#inicio" class="nav-logo"><img src="img/logo1.png" alt="Management Consultoria &amp; Contabilidad"/></a>
+    <div class="nav-links" id="dnav">
+      <a href="#servicios" class="nl">Servicios</a>
+      <a href="#nosotros" class="nl">Nosotros</a>
+      <a href="#proceso" class="nl">Consultas</a>
+      <a href="#testimonios" class="nl">Testimonios</a>
+      <a href="#faq" class="nl">FAQ</a>
+      <a href="#contacto" class="nl">Contacto</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:.65rem;">
+      <a href="#contacto" class="btn btn-w btn-sm" id="ncta">Consulta Gratis <i class="fas fa-arrow-right" style="font-size:.7rem;"></i></a>
+      <button id="burger" onclick="toggleNav()"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="mob">
+    <a href="#servicios" class="ml" onclick="toggleNav()">Servicios</a>
+    <a href="#nosotros" class="ml" onclick="toggleNav()">Nosotros</a>
+    <a href="#proceso" class="ml" onclick="toggleNav()">Consultas</a>
+    <a href="#testimonios" class="ml" onclick="toggleNav()">Testimonios</a>
+    <a href="#faq" class="ml" onclick="toggleNav()">FAQ</a>
+    <a href="#contacto" class="ml" onclick="toggleNav()">Contacto</a>
+    <div style="padding:.875rem 1.5rem;"><a href="#contacto" class="btn btn-w" style="width:100%;justify-content:center;" onclick="toggleNav()">Consulta Gratis</a></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+  <div class="aurora"></div>
+  <div class="hero-glow" style="width:520px;height:520px;top:-220px;right:-80px;background:radial-gradient(circle,rgba(38,89,98,.32),transparent 70%);"></div>
+  <div class="hero-glow" style="width:320px;height:320px;bottom:-80px;left:-60px;background:radial-gradient(circle,rgba(38,89,98,.2),transparent 70%);"></div>
+
+  <div class="hero-inner">
+    <!-- LEFT -->
+    <div>
+      <div class="hero-tag"><span class="badge bw"><i class="fas fa-shield-alt"></i> Contadores Certificados · +15 Años</span></div>
+      <h1 class="hero-h1">
+        Tu contabilidad,<br/>
+        nuestra <span class="cur" id="tw">responsabilidad</span><span style="color:var(--s);">.</span>
+      </h1>
+      <p class="hero-p">Juan Carlos Ramos Gómez, CPA — más de 15 años brindando soluciones contables, tributarias y financieras a empresas y emprendedores en Santa Cruz de la Sierra, Bolivia.</p>
+      <div class="hero-btns">
+        <a href="#contacto" class="btn btn-w"><i class="fas fa-calendar-check"></i> Consulta Gratuita</a>
+        <a href="#servicios" class="btn btn-g">Ver Servicios <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="hero-nums">
+        <div class="hn"><div class="hn-val">+500</div><div class="hn-lab">Clientes activos</div></div>
+        <div class="hn"><div class="hn-val">15+</div><div class="hn-lab">Años de exp.</div></div>
+        <div class="hn"><div class="hn-val">98%</div><div class="hn-lab">Satisfacción</div></div>
+      </div>
+    </div>
+
+    <!-- RIGHT CARD -->
+    <div class="hero-vis">
+      <div class="dash">
+        <div class="dash-hd">
+          <div class="dash-ico"><i class="fas fa-chart-pie" style="color:#fff;font-size:.85rem;"></i></div>
+          <div>
+            <div style="font-weight:700;font-size:.85rem;color:var(--dark);">Panel Financiero</div>
+            <div style="font-size:.68rem;color:rgba(84,84,84,.5);">Actualizado · Mes actual</div>
+          </div>
+          <div style="margin-left:auto;display:flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;color:#22c55e;background:rgba(34,197,94,.1);padding:.2rem .55rem;border-radius:9999px;white-space:nowrap;">
+            <span style="width:5px;height:5px;border-radius:50%;background:#22c55e;display:inline-block;"></span>Al día
+          </div>
+        </div>
+        <div class="dash-bars">
+          <div class="db" style="height:55%;"></div>
+          <div class="db" style="height:72%;"></div>
+          <div class="db" style="height:45%;"></div>
+          <div class="db hi" style="height:90%;"></div>
+          <div class="db" style="height:62%;"></div>
+          <div class="db" style="height:78%;"></div>
+          <div class="db hi" style="height:94%;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:.62rem;color:rgba(84,84,84,.4);margin-bottom:.9rem;">
+          <span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span><span>Jul</span>
+        </div>
+        <div class="dash-kpis">
+          <div class="dk"><div class="dk-l">Ingresos</div><div class="dk-v" style="color:var(--p);">$128,450</div></div>
+          <div class="dk"><div class="dk-l">Gastos</div><div class="dk-v">$47,230</div></div>
+        </div>
+        <!-- floating badges -->
+        <div class="df" style="top:-12px;right:-10px;">
+          <div class="df-i" style="background:rgba(34,197,94,.12);"><i class="fas fa-check" style="color:#22c55e;"></i></div>
+          <div><div style="font-size:.7rem;font-weight:700;color:var(--dark);">Declaración enviada</div><div style="font-size:.62rem;color:rgba(84,84,84,.5);">Sin multas · A tiempo</div></div>
+        </div>
+        <div class="df" style="bottom:-12px;left:-10px;">
+          <div class="df-i" style="background:rgba(38,89,98,.1);"><i class="fas fa-arrow-trend-up" style="color:var(--p);"></i></div>
+          <div><div style="font-size:.7rem;font-weight:700;color:var(--dark);">+23% rentabilidad</div><div style="font-size:.62rem;color:rgba(84,84,84,.5);">vs. trimestre anterior</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute;bottom:1.5rem;left:50%;animation:by 2s infinite;">
+    <a href="#confianza"><i class="fas fa-chevron-down" style="color:rgba(213,214,209,.3);font-size:1rem;"></i></a>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div id="confianza" class="trust">
+  <div class="trust-in">
+    <div class="ti"><i class="fas fa-university"></i>Contadores Públicos Autorizados</div>
+    <div class="ti"><i class="fas fa-balance-scale"></i>Cumplimiento Legal Total</div>
+    <div class="ti"><i class="fas fa-lock"></i>Confidencialidad Garantizada</div>
+    <div class="ti"><i class="fas fa-headset"></i>Soporte 24/7</div>
+    <div class="ti"><i class="fas fa-award"></i>+15 Años de Trayectoria</div>
+  </div>
+</div>
+
+<!-- CONSULTA RÁPIDA -->
+<div id="consulta-rapida" class="qc">
+  <div class="qc-in">
+    <div>
+      <div class="qc-t">¿Consultá sobre honorarios o asesoría?</div>
+      <div class="qc-s">Dejá tus datos y Juan Carlos te responde a la brevedad</div>
+    </div>
+    <div id="qc-area">
+      <form id="qc-form" onsubmit="submitQC(event)" class="qc-form">
+        <input type="tel" id="qc-tel" class="qi" placeholder="Teléfono *" required/>
+        <input type="email" id="qc-email" class="qi" placeholder="Email *" required/>
+        <input type="text" id="qc-msg" class="qi" placeholder="¿En qué podemos ayudarte? *" required/>
+        <button type="submit" id="qc-btn" class="btn btn-w" style="white-space:nowrap;"><i class="fas fa-paper-plane"></i> Enviar</button>
+      </form>
+      <div id="qc-ok" class="qc-ok" style="padding:.5rem 0;">
+        <div class="qc-ok-in">
+          <div style="width:34px;height:34px;border-radius:50%;background:rgba(34,197,94,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-check" style="color:#22c55e;"></i></div>
+          <div>
+            <div style="color:#fff;font-weight:700;font-size:.9rem;">¡Consulta enviada!</div>
+            <div style="color:rgba(213,214,209,.65);font-size:.8rem;margin-top:.15rem;">Tu consulta se ha enviado. En breve estaremos en contacto en base a los datos proporcionados.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios" class="sec" style="background:var(--bg);">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="badge bt" style="margin-bottom:.75rem;">Nuestros Servicios</span>
+      <h2>Soluciones integrales<br/>para tu empresa</h2>
+      <div class="accent"></div>
+      <p>Servicios especializados en contabilidad, tributación y asesoría financiera para empresas de todos los tamaños.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="sc rv d1">
+        <div class="sc-ico"><i class="fas fa-calculator"></i></div>
+        <h3>Contabilidad General</h3>
+        <p>Registro sistemático de transacciones, estados contables mensuales y reportes ejecutivos para decisiones estratégicas.</p>
+        <ul><li><i class="fas fa-check-circle"></i>Balance general y estado de resultados</li><li><i class="fas fa-check-circle"></i>Registro y legalización de libros</li><li><i class="fas fa-check-circle"></i>Conciliaciones bancarias</li></ul>
+      </div>
+      <div class="sc rv d2">
+        <div class="sc-ico"><i class="fas fa-file-invoice-dollar"></i></div>
+        <h3>Asesoría Tributaria</h3>
+        <p>Planificación fiscal estratégica para minimizar la carga tributaria legalmente, cumpliendo todos los plazos y obligaciones.</p>
+        <ul><li><i class="fas fa-check-circle"></i>Declaraciones IVA e Impuesto a las Utilidades</li><li><i class="fas fa-check-circle"></i>Planificación fiscal anual</li><li><i class="fas fa-check-circle"></i>Representación ante el SIN</li></ul>
+      </div>
+      <div class="sc rv d3">
+        <div class="sc-ico"><i class="fas fa-search-dollar"></i></div>
+        <h3>Auditoría Financiera</h3>
+        <p>Revisión independiente y objetiva de estados financieros garantizando exactitud, fiabilidad y cumplimiento normativo.</p>
+        <ul><li><i class="fas fa-check-circle"></i>Auditoría interna y externa</li><li><i class="fas fa-check-circle"></i>Dictámenes e informes técnicos</li><li><i class="fas fa-check-circle"></i>Due diligence empresarial</li></ul>
+      </div>
+      <div class="sc rv d1">
+        <div class="sc-ico"><i class="fas fa-users"></i></div>
+        <h3>Nómina y RRHH</h3>
+        <p>Gestión completa del proceso de nómina, beneficios sociales y cumplimiento laboral para que te enfoques en crecer.</p>
+        <ul><li><i class="fas fa-check-circle"></i>Roles de pago y beneficios de ley</li><li><i class="fas fa-check-circle"></i>Aportes AFP, CNS y fondos de reserva</li><li><i class="fas fa-check-circle"></i>Liquidaciones y cartas de trabajo</li></ul>
+      </div>
+      <div class="sc rv d2">
+        <div class="sc-ico"><i class="fas fa-chart-line"></i></div>
+        <h3>Consultoría Financiera</h3>
+        <p>Análisis profundo de tu situación con recomendaciones para optimizar recursos y maximizar la rentabilidad.</p>
+        <ul><li><i class="fas fa-check-circle"></i>Análisis de flujo de caja</li><li><i class="fas fa-check-circle"></i>Proyecciones financieras</li><li><i class="fas fa-check-circle"></i>Estructura y control de costos</li></ul>
+      </div>
+      <div class="sc rv d3">
+        <div class="sc-ico"><i class="fas fa-building"></i></div>
+        <h3>Constitución de Empresas</h3>
+        <p>Acompañamiento completo desde la elección de figura jurídica hasta la primera declaración tributaria.</p>
+        <ul><li><i class="fas fa-check-circle"></i>Trámites de constitución legal</li><li><i class="fas fa-check-circle"></i>RUC y obligaciones iniciales</li><li><i class="fas fa-check-circle"></i>Asesoría en estructura societaria</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="stats">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;"></div>
+  <div class="wrap" style="position:relative;">
+    <div class="stats-grid">
+      <div class="sb rv"><i class="fas fa-users sb-ico"></i><div class="sb-n"><span class="ctr" data-t="500">0</span>+</div><div class="sb-l">Clientes Satisfechos</div><div class="sb-s">empresas y personas</div></div>
+      <div class="sb rv d2"><i class="fas fa-calendar-alt sb-ico"></i><div class="sb-n"><span class="ctr" data-t="15">0</span>+</div><div class="sb-l">Años de Experiencia</div><div class="sb-s">en el sector contable</div></div>
+      <div class="sb rv d3"><i class="fas fa-file-alt sb-ico"></i><div class="sb-n"><span class="ctr" data-t="12000">0</span>+</div><div class="sb-l">Declaraciones al Día</div><div class="sb-s">sin multas ni recargos</div></div>
+      <div class="sb rv d4"><i class="fas fa-star sb-ico"></i><div class="sb-n"><span class="ctr" data-t="98">0</span>%</div><div class="sb-l">Tasa de Satisfacción</div><div class="sb-s">promedio anual</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE STRIP -->
+<section style="position:relative;padding:5.5rem 0;overflow:hidden;min-height:340px;display:flex;align-items:center;">
+  <div style="position:absolute;inset:0;">
+    <img src="img/stock-pc.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center top;"/>
+    <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(11,29,34,.92) 0%,rgba(11,29,34,.88) 45%,rgba(38,89,98,.65) 100%);"></div>
+  </div>
+  <div class="wrap" style="position:relative;z-index:1;">
+    <div class="rv" style="max-width:680px;">
+      <img src="img/logo2.png" alt="Management Consultoria &amp; Contabilidad" style="height:36px;width:auto;margin-bottom:1.5rem;opacity:.85;"/>
+      <p style="font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(213,214,209,.5);margin-bottom:1rem;">Nuestra filosofía</p>
+      <h2 style="font-size:clamp(1.9rem,4vw,3.1rem);font-weight:700;color:#fff;line-height:1.15;margin-bottom:1.25rem;font-family:'Playfair Display',serif;">
+        Cada número cuenta.<br/>
+        <span style="color:var(--s);">Cada decisión importa.</span>
+      </h2>
+      <p style="font-size:.975rem;color:rgba(213,214,209,.72);line-height:1.88;max-width:540px;">
+        La información financiera precisa no es un trámite administrativo — es la ventaja competitiva que diferencia a las empresas que crecen de las que improvisan. Trabajamos para que vos siempre tengas esa ventaja.
+      </p>
+      <div style="margin-top:2rem;display:flex;gap:2.5rem;flex-wrap:wrap;">
+        <div><div style="font-size:1.75rem;font-weight:800;color:#fff;">+15</div><div style="font-size:.78rem;color:rgba(213,214,209,.5);margin-top:.2rem;">años de experiencia</div></div>
+        <div style="border-left:1px solid rgba(213,214,209,.15);padding-left:2.5rem;"><div style="font-size:1.75rem;font-weight:800;color:#fff;">100%</div><div style="font-size:.78rem;color:rgba(213,214,209,.5);margin-top:.2rem;">atención personalizada</div></div>
+        <div style="border-left:1px solid rgba(213,214,209,.15);padding-left:2.5rem;"><div style="font-size:1.75rem;font-weight:800;color:#fff;">0</div><div style="font-size:.78rem;color:rgba(213,214,209,.5);margin-top:.2rem;">costos ocultos</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros" class="sec" style="background:#fff;">
+  <div class="wrap">
+    <div class="about-g">
+      <div class="rvl">
+        <div class="about-vis">
+          <!-- Foto real de trabajo -->
+          <img src="img/stock-finanzapc.jpg" alt="Asesoría contable profesional" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;"/>
+          <!-- Overlay teal sutil -->
+          <div style="position:absolute;inset:0;background:linear-gradient(140deg,rgba(11,29,34,.55) 0%,rgba(38,89,98,.3) 100%);"></div>
+          <!-- Quote flotante -->
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:1.75rem;background:linear-gradient(to top,rgba(11,29,34,.88) 0%,transparent 100%);">
+            <p style="color:rgba(213,214,209,.9);font-size:.875rem;line-height:1.65;font-style:italic;">"La contabilidad es el idioma de los negocios — y yo me aseguro de que el tuyo hable con claridad."</p>
+            <p style="color:rgba(213,214,209,.5);font-size:.72rem;margin-top:.4rem;font-weight:600;">— Juan Carlos Ramos Gómez, CPA</p>
+          </div>
+          <!-- Badge CPA -->
+          <div class="af" style="top:1.1rem;right:-1rem;">
+            <div style="width:30px;height:30px;border-radius:50%;background:rgba(38,89,98,.12);display:flex;align-items:center;justify-content:center;"><i class="fas fa-certificate" style="color:var(--p);font-size:.75rem;"></i></div>
+            <div><div style="font-size:.75rem;font-weight:700;color:var(--dark);">Contador Público</div><div style="font-size:.68rem;color:rgba(84,84,84,.5);">Autorizado · CPA</div></div>
+          </div>
+          <div class="af" style="top:1.1rem;left:-1rem;">
+            <div style="font-size:.9rem;font-weight:800;color:var(--p);margin-right:.35rem;">NIIF</div>
+            <div><div style="font-size:.68rem;color:rgba(84,84,84,.5);">Normas Internacionales</div><div style="font-size:.7rem;font-weight:700;color:var(--dark);">Certificado</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="rvr">
+        <span class="badge bt" style="margin-bottom:.75rem;">Sobre Nosotros</span>
+        <h2 style="font-size:clamp(1.75rem,3.5vw,2.6rem);font-weight:700;color:var(--dark);font-family:'Playfair Display',serif;line-height:1.2;margin-bottom:.4rem;">Expertos en el cuidado<br/>de tu patrimonio</h2>
+        <div class="accent-l"></div>
+        <p style="font-size:.95rem;color:rgba(84,84,84,.85);line-height:1.85;margin:1.1rem 0 .875rem;">Soy <strong style="color:var(--p);">Juan Carlos Ramos Gómez</strong>, Contador Público Autorizado con más de 15 años de experiencia en Santa Cruz de la Sierra, Bolivia. Mi filosofía es simple: <strong style="color:var(--p);">tu tranquilidad financiera es mi prioridad.</strong></p>
+        <p style="font-size:.95rem;color:rgba(84,84,84,.85);line-height:1.85;margin-bottom:1.75rem;">Aplico las más recientes normas contables internacionales (NIIF) y tecnología de punta para garantizar información financiera exacta, confiable y útil para cada decisión de tu negocio.</p>
+        <ul class="cl" style="margin-bottom:1.75rem;">
+          <li><i class="fas fa-check-circle"></i><span><strong>CPA certificado</strong> — Contador Público Autorizado con formación y certificaciones actualizadas.</span></li>
+          <li><i class="fas fa-check-circle"></i><span><strong>Atención personalizada</strong> — Trato directo conmigo, sin intermediarios.</span></li>
+          <li><i class="fas fa-check-circle"></i><span><strong>Respuesta ágil</strong> — Respondemos consultas en el menor tiempo posible.</span></li>
+          <li><i class="fas fa-check-circle"></i><span><strong>Honorarios claros</strong> — Presupuesto transparente, sin costos ocultos.</span></li>
+        </ul>
+        <a href="#contacto" class="btn btn-p">Contáctanos <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTAS -->
+<section id="proceso" class="sec" style="background:var(--bg);">
+  <div class="wrap">
+    <div class="sh rv" style="margin-bottom:3rem;">
+      <span class="badge bt" style="margin-bottom:.75rem;">¿Cómo hacer una consulta?</span>
+      <h2>Enviá tu consulta,<br/>te respondo a la brevedad</h2>
+      <div class="accent"></div>
+      <p>Podés consultarme sobre honorarios, trámites contables o cualquier tema de asesoría. El proceso es simple y sin compromiso.</p>
+    </div>
+
+    <!-- Cards de pasos -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;max-width:900px;margin:0 auto;">
+
+      <div class="rv d1" style="background:#fff;border-radius:1rem;padding:2rem;border:1px solid var(--border);text-align:center;">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+          <i class="fas fa-comment-dots" style="color:#fff;font-size:1.25rem;"></i>
+        </div>
+        <h3 style="font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:.6rem;">1. Escribí tu consulta</h3>
+        <p style="font-size:.875rem;color:rgba(84,84,84,.78);line-height:1.75;">Completá el formulario con tu nombre, contacto y el tema sobre el que querés consultar — honorarios, impuestos, nómina o cualquier duda contable.</p>
+      </div>
+
+      <div class="rv d2" style="background:#fff;border-radius:1rem;padding:2rem;border:1px solid var(--border);text-align:center;">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+          <i class="fas fa-search" style="color:#fff;font-size:1.25rem;"></i>
+        </div>
+        <h3 style="font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:.6rem;">2. Revisamos tu caso</h3>
+        <p style="font-size:.875rem;color:rgba(84,84,84,.78);line-height:1.75;">Juan Carlos revisa personalmente tu consulta, analiza tu situación y prepara una respuesta clara y útil para tu contexto específico.</p>
+      </div>
+
+      <div class="rv d3" style="background:#fff;border-radius:1rem;padding:2rem;border:1px solid var(--border);text-align:center;">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--p);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+          <i class="fas fa-phone-alt" style="color:#fff;font-size:1.25rem;"></i>
+        </div>
+        <h3 style="font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:.6rem;">3. Te contactamos</h3>
+        <p style="font-size:.875rem;color:rgba(84,84,84,.78);line-height:1.75;">A la brevedad nos comunicamos con vos por el medio que prefieras — WhatsApp, llamada o correo — para darte una respuesta personalizada.</p>
+      </div>
+
+    </div>
+
+    <div class="rv d4" style="text-align:center;margin-top:2.5rem;">
+      <a href="#consulta-rapida" class="btn btn-p"><i class="fas fa-paper-plane"></i> Enviar mi consulta ahora</a>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE DUO -->
+<section style="background:var(--bg);padding:0 0 4.5rem;">
+  <div class="wrap">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;">
+
+      <div class="rv d1" style="position:relative;border-radius:1rem;overflow:hidden;aspect-ratio:16/9;box-shadow:0 12px 32px rgba(11,29,34,.15);">
+        <img src="img/stock-reporte.jpg" alt="Gestión documental contable" style="width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s ease;"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(11,29,34,.88) 0%,rgba(11,29,34,.1) 60%,transparent 100%);"></div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:1.5rem;">
+          <p style="font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(213,214,209,.6);margin-bottom:.4rem;">Gestión documental</p>
+          <p style="font-size:1rem;font-weight:700;color:#fff;line-height:1.4;margin:0;">Documentación al día,<br/>tranquilidad garantizada.</p>
+        </div>
+      </div>
+
+      <div class="rv d2" style="position:relative;border-radius:1rem;overflow:hidden;aspect-ratio:16/9;box-shadow:0 12px 32px rgba(11,29,34,.15);">
+        <img src="img/stock-reporte2.jpg" alt="Asesoría contable estructurada" style="width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s ease;"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(11,29,34,.88) 0%,rgba(11,29,34,.1) 60%,transparent 100%);"></div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:1.5rem;">
+          <p style="font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(213,214,209,.6);margin-bottom:.4rem;">Asesoría financiera</p>
+          <p style="font-size:1rem;font-weight:700;color:#fff;line-height:1.4;margin:0;">Orden y precisión<br/>en cada trámite.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios" class="sec" style="background:#fff;">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="badge bt" style="margin-bottom:.75rem;">Testimonios</span>
+      <h2>Lo que dicen nuestros clientes</h2>
+      <div class="accent"></div>
+    </div>
+    <div class="test-grid">
+      <div class="tc rv d1">
+        <div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="tc-q">"Llevaba años con declaraciones atrasadas. Desde que trabajo con BOLV, todo está al día y duermo tranquilo. Su servicio es impecable."</p>
+        <div class="tc-a"><div class="tc-av">AM</div><div><div class="tc-n">Andrés Morales</div><div class="tc-r">Gerente, Constructora Morales S.A.</div></div></div>
+      </div>
+      <div class="tc rv d2">
+        <div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="tc-q">"La asesoría tributaria nos ahorró más del 30% en impuestos el primer año. Conocen perfectamente la ley y saben cómo optimizar sin riesgos."</p>
+        <div class="tc-a"><div class="tc-av">CP</div><div><div class="tc-n">Carolina Peña</div><div class="tc-r">CEO, Grupo Peña & Asociados</div></div></div>
+      </div>
+      <div class="tc rv d3">
+        <div class="tc-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p class="tc-q">"Los contraté cuando emprendí y me guiaron desde la constitución hasta hoy. Son más que contadores, son socios estratégicos de confianza."</p>
+        <div class="tc-a"><div class="tc-av">LV</div><div><div class="tc-n">Luis Vásquez</div><div class="tc-r">Propietario, Tech Solutions LV</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section id="faq" class="sec" style="background:#fff;">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="badge bt" style="margin-bottom:.75rem;">Preguntas Frecuentes</span>
+      <h2>Resolvemos tus dudas</h2>
+      <div class="accent"></div>
+    </div>
+    <div class="faq-wrap rv">
+      <div class="fi"><div class="fq" onclick="tfaq(this)"><span>¿Cómo puedo consultar sobre honorarios?</span><div class="fi-ico"><i class="fas fa-plus" style="font-size:.65rem;"></i></div></div><div class="fa"><p>Completá el formulario de consulta con tu nombre, contacto y una breve descripción de lo que necesitás. Juan Carlos lo revisa y te responde a la brevedad con un presupuesto claro y sin sorpresas.</p></div></div>
+      <div class="fi"><div class="fq" onclick="tfaq(this)"><span>¿Qué pasa si tengo declaraciones atrasadas?</span><div class="fi-ico"><i class="fas fa-plus" style="font-size:.65rem;"></i></div></div><div class="fa"><p>No hay problema. Hay amplia experiencia en regularización tributaria ante el SIN. Se realiza un diagnóstico de tu situación y se prepara un plan para ponerte al día minimizando multas e intereses.</p></div></div>
+      <div class="fi"><div class="fq" onclick="tfaq(this)"><span>¿Cuánto tiempo demora en ordenarse la contabilidad?</span><div class="fi-ico"><i class="fas fa-plus" style="font-size:.65rem;"></i></div></div><div class="fa"><p>Depende del estado inicial. Si partís desde cero, en 5–7 días hábiles se puede tener todo en orden. Para regularizaciones el plazo varía, y te lo informamos desde la primera consulta.</p></div></div>
+      <div class="fi"><div class="fq" onclick="tfaq(this)"><span>¿Trabajás con empresas de cualquier tamaño?</span><div class="fi-ico"><i class="fas fa-plus" style="font-size:.65rem;"></i></div></div><div class="fa"><p>Sí. Se atiende desde emprendedores individuales y personas naturales hasta medianas empresas con múltiples empleados y requerimientos contables complejos.</p></div></div>
+      <div class="fi"><div class="fq" onclick="tfaq(this)"><span>¿Mis datos financieros están seguros?</span><div class="fi-ico"><i class="fas fa-plus" style="font-size:.65rem;"></i></div></div><div class="fa"><p>Absolutamente. Se firma un acuerdo de confidencialidad con cada cliente. Toda la información se maneja con estricta reserva profesional y plataformas seguras.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;"></div>
+  <div style="position:absolute;width:500px;height:500px;border-radius:50%;top:-250px;right:-150px;background:radial-gradient(circle,rgba(38,89,98,.45),transparent 70%);pointer-events:none;filter:blur(60px);"></div>
+  <div class="wrap" style="position:relative;text-align:center;">
+    <img src="img/logo4.png" alt="Management Consultoria &amp; Contabilidad" class="rv" style="height:48px;width:auto;margin:0 auto 1.75rem;display:block;"/>
+    <span class="badge bw rv" style="margin-bottom:1.1rem;">Sin compromiso</span>
+    <h2 class="rv" style="font-size:clamp(1.75rem,4vw,2.75rem);font-weight:700;color:#fff;font-family:'Playfair Display',serif;margin-bottom:.875rem;">¿Necesitás un contador<br/>de confianza en Bolivia?</h2>
+    <p class="rv d2" style="color:rgba(213,214,209,.65);margin-bottom:2.25rem;font-size:1rem;">Consultá sobre honorarios o cualquier tema contable. Sin compromiso.</p>
+    <div class="rv d3" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;">
+      <a href="#contacto" class="btn btn-w"><i class="fas fa-paper-plane"></i> Enviar Consulta</a>
+      <a href="https://wa.me/59173131577" class="btn btn-g" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp Directo</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="sec" style="background:var(--bg);">
+  <div class="wrap">
+    <div class="contact-g">
+      <div class="rvl">
+        <span class="badge bt" style="margin-bottom:.75rem;">Contacto</span>
+        <h2 style="font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700;color:var(--dark);font-family:'Playfair Display',serif;line-height:1.2;margin-bottom:.4rem;">Enviá tu consulta,<br/>te respondo pronto</h2>
+        <div class="accent-l"></div>
+        <p style="font-size:.95rem;color:rgba(84,84,84,.8);line-height:1.85;margin:1.1rem 0 2.25rem;">Completá el formulario con tu consulta — honorarios, trámites o cualquier tema contable — y Juan Carlos se comunicará a la brevedad.</p>
+        <div class="ci"><div class="ci-ico"><i class="fas fa-map-marker-alt"></i></div><div><h4>Oficina</h4><p>Plaza Empresarial Mz. 40 Torre 2<br/>Santa Cruz de la Sierra, Bolivia</p></div></div>
+        <div class="ci"><div class="ci-ico"><i class="fab fa-whatsapp"></i></div><div><h4>WhatsApp</h4><p>+591 73131577</p></div></div>
+        <div class="ci"><div class="ci-ico"><i class="fas fa-envelope"></i></div><div><h4>Correo</h4><p>cpa.jcramosgomez@outlook.com</p></div></div>
+        <div class="ci"><div class="ci-ico"><i class="fas fa-clock"></i></div><div><h4>Horario</h4><p>Lun–Vie: 9:30 – 18:00<br/>Sáb–Dom: Cerrado</p></div></div>
+      </div>
+      <div class="rvr">
+        <!-- Formulario -->
+        <div class="form-card" id="main-form-card">
+          <div style="text-align:center;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border);">
+            <img src="img/logo4.png" alt="Management Consultoria &amp; Contabilidad" style="height:38px;width:auto;"/>
+          </div>
+          <h3 style="font-size:1.25rem;font-weight:700;color:var(--dark);margin-bottom:1.35rem;">Solicitar Consulta Gratuita</h3>
+          <form onsubmit="submitMain(event)" style="display:flex;flex-direction:column;gap:1rem;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.875rem;">
+              <div><label class="fl">Nombre *</label><input id="m-nombre" type="text" class="fi2" placeholder="Tu nombre" required/></div>
+              <div><label class="fl">Apellido *</label><input id="m-apellido" type="text" class="fi2" placeholder="Tu apellido" required/></div>
+            </div>
+            <div><label class="fl">Correo electrónico *</label><input id="m-email" type="email" class="fi2" placeholder="correo@empresa.com" required/></div>
+            <div><label class="fl">Teléfono / WhatsApp</label><input id="m-tel" type="tel" class="fi2" placeholder="+593 99 999 9999"/></div>
+            <div><label class="fl">Empresa</label><input id="m-empresa" type="text" class="fi2" placeholder="Nombre de tu empresa"/></div>
+            <div><label class="fl">Servicio de interés *</label>
+              <select id="m-servicio" class="fi2" required style="cursor:pointer;">
+                <option value="">Selecciona un servicio</option>
+                <option>Contabilidad General</option><option>Asesoría Tributaria</option>
+                <option>Auditoría Financiera</option><option>Nómina y RRHH</option>
+                <option>Consultoría Financiera</option><option>Constitución de Empresa</option>
+                <option>Múltiples servicios</option>
+              </select>
+            </div>
+            <div><label class="fl">Mensaje</label><textarea id="m-mensaje" class="fi2" rows="4" placeholder="Cuéntanos sobre tu situación..."></textarea></div>
+            <button type="submit" id="main-btn" class="btn btn-p" style="justify-content:center;font-size:.9rem;">
+              <i class="fas fa-paper-plane"></i> Enviar Solicitud
+            </button>
+            <p style="font-size:.7rem;text-align:center;color:rgba(84,84,84,.42);"><i class="fas fa-lock"></i> Tu información es confidencial y nunca será compartida.</p>
+          </form>
+        </div>
+
+        <!-- Estado éxito permanente (oculto hasta envío) -->
+        <div id="main-success" style="display:none;background:#fff;border-radius:1.1rem;padding:3rem 2rem;border:1px solid var(--border);text-align:center;">
+          <div style="width:64px;height:64px;border-radius:50%;background:rgba(34,197,94,.12);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;">
+            <i class="fas fa-check" style="color:#22c55e;font-size:1.75rem;"></i>
+          </div>
+          <h3 style="font-size:1.25rem;font-weight:700;color:var(--dark);margin-bottom:.65rem;">¡Solicitud enviada!</h3>
+          <p style="color:rgba(84,84,84,.75);font-size:.95rem;line-height:1.8;max-width:360px;margin:0 auto;">
+            Tu consulta se ha enviado correctamente.<br/>En breve estaremos en contacto en base a los datos proporcionados.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-main">
+    <div class="ft-grid">
+      <div>
+        <img src="img/logo3.png" alt="Management Consultoria &amp; Contabilidad" class="ft-logo"/>
+        <p class="ft-tag">Juan Carlos Ramos Gómez — Contador Público Autorizado. Más de 15 años brindando soluciones contables, tributarias y financieras en Santa Cruz de la Sierra, Bolivia.</p>
+        <div class="ft-soc">
+          <a href="#" class="fs"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="fs"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="fs"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="fs"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="ft-h">Servicios</div>
+        <ul class="ft-ul">
+          <li><a href="#servicios">Contabilidad General</a></li>
+          <li><a href="#servicios">Asesoría Tributaria</a></li>
+          <li><a href="#servicios">Auditoría Financiera</a></li>
+          <li><a href="#servicios">Nómina y RRHH</a></li>
+          <li><a href="#servicios">Consultoría Financiera</a></li>
+          <li><a href="#servicios">Constitución de Empresas</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-h">Empresa</div>
+        <ul class="ft-ul">
+          <li><a href="#nosotros">Quiénes Somos</a></li>
+          <li><a href="#proceso">Cómo Trabajamos</a></li>
+          <li><a href="#precios">Planes y Precios</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#faq">Preguntas Frecuentes</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-h">Contacto</div>
+        <div class="ft-ci"><i class="fas fa-map-marker-alt"></i><span>Plaza Empresarial Mz. 40 Torre 2, Santa Cruz de la Sierra, Bolivia</span></div>
+        <div class="ft-ci"><i class="fab fa-whatsapp"></i><span>+591 73131577</span></div>
+        <div class="ft-ci"><i class="fas fa-envelope"></i><span>cpa.jcramosgomez@outlook.com</span></div>
+        <div class="ft-ci"><i class="fas fa-clock"></i><span>Lun–Vie 9:30–18:00 · Sáb–Dom: Cerrado</span></div>
+        <div style="margin-top:1.1rem;">
+          <div class="ft-h" style="margin-bottom:.55rem;">Boletín gratuito</div>
+          <div class="nw"><input type="email" class="ni" placeholder="Tu correo"/><button class="nb"><i class="fas fa-arrow-right"></i></button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span class="ft-copy">© 2025 Management Consultoria & Contabilidad — Juan Carlos Ramos Gómez CPA. Todos los derechos reservados.</span>
+    <div class="ft-leg"><a href="#">Política de Privacidad</a><a href="#">Términos de Servicio</a></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/59173131577" class="wa" target="_blank"><i class="fab fa-whatsapp" style="font-size:1.4rem;"></i></a>
+<button id="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up" style="font-size:.8rem;"></i></button>
+
+<script>
+const GAS_URL='https://script.google.com/macros/s/AKfycbxn3pwtch_gcsf_UO0gIj1cFRGoZsVP9j8CwWKJvZHWSK2mw_9tPu2JU6XgFLoO9Uwg/exec';
+
+// Nav scroll & top btn
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('up',scrollY>40);
+  document.getElementById('top-btn').classList.toggle('on',scrollY>400);
+});
+
+// Responsive nav
+function applyNav(){
+  const w=innerWidth;
+  document.getElementById('dnav').style.display=w>=1024?'flex':'none';
+  document.getElementById('burger').style.display=w>=1024?'none':'block';
+  document.getElementById('ncta').style.display=w>=600?'inline-flex':'none';
+}
+applyNav(); window.addEventListener('resize',applyNav);
+
+function toggleNav(){document.getElementById('mob').classList.toggle('on');}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-74,behavior:'smooth'});document.getElementById('mob').classList.remove('on');}
+  });
+});
+
+// Reveal
+new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1})
+  .observe.bind(new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1}));
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.1});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>ro.observe(el));
+
+// Counters
+function runCtr(el){
+  const t=+el.dataset.t,inc=t/(1800/16);let c=0;
+  const ti=setInterval(()=>{c=Math.min(c+inc,t);el.textContent=Math.floor(c).toLocaleString();if(c>=t)clearInterval(ti);},16);
+}
+new IntersectionObserver((en,obs)=>{en.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.ctr').forEach(runCtr);obs.unobserve(e.target);}});},{threshold:.3})
+  .observe(document.getElementById('stats'));
+
+// FAQ
+function tfaq(q){
+  const a=q.nextElementSibling,ic=q.querySelector('.fi-ico'),open=a.classList.contains('on');
+  document.querySelectorAll('.fa').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.fi-ico').forEach(x=>x.classList.remove('on'));
+  if(!open){a.classList.add('on');ic.classList.add('on');}
+}
+
+// Quick consult
+function submitQC(e){
+  e.preventDefault();
+  const btn=document.getElementById('qc-btn');
+  btn.disabled=true;btn.innerHTML='<span class="spin"><i class="fas fa-circle-notch"></i></span> Enviando...';
+
+  const payload = JSON.stringify({
+    telefono: document.getElementById('qc-tel').value.trim(),
+    email:    document.getElementById('qc-email').value.trim(),
+    mensaje:  document.getElementById('qc-msg').value.trim()
+  });
+
+  // text/plain = simple request → sin preflight CORS → GAS lo recibe en e.postData.contents
+  fetch(GAS_URL, {
+    method:  'POST',
+    mode:    'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body:    payload
+  }).finally(()=>{
+    document.getElementById('qc-form').style.display='none';
+    document.getElementById('qc-ok').style.display='block';
+  });
+}
+
+// Main form — envía datos reales a GAS y bloquea el formulario permanentemente
+function submitMain(e){
+  e.preventDefault();
+  const btn=document.getElementById('main-btn');
+  btn.disabled=true;
+  btn.innerHTML='<span class="spin"><i class="fas fa-circle-notch"></i></span> Enviando...';
+
+  const payload=JSON.stringify({
+    tipo:     'completa',
+    telefono: document.getElementById('m-tel').value.trim(),
+    email:    document.getElementById('m-email').value.trim(),
+    mensaje:  'Nombre: '     + document.getElementById('m-nombre').value.trim()   + ' ' +
+              document.getElementById('m-apellido').value.trim() +
+              ' | Empresa: ' + document.getElementById('m-empresa').value.trim()  +
+              ' | Servicio: '+ document.getElementById('m-servicio').value        +
+              ' | Consulta: '+ document.getElementById('m-mensaje').value.trim()
+  });
+
+  fetch(GAS_URL,{
+    method:'POST', mode:'no-cors',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: payload
+  }).finally(()=>{
+    // Oculta el form y muestra éxito permanente (no se puede volver a enviar)
+    document.getElementById('main-form-card').style.display='none';
+    document.getElementById('main-success').style.display='block';
+  });
+}
+
+// Typewriter
+const words=['responsabilidad','prioridad','tranquilidad','especialidad'];
+let wi=0,ci=0,del=false;
+const tw=document.getElementById('tw');
+function type(){
+  const w=words[wi];
+  tw.textContent=del?w.slice(0,--ci):w.slice(0,++ci);
+  if(!del&&ci===w.length)setTimeout(()=>{del=true;},2000);
+  else if(del&&ci===0){del=false;wi=(wi+1)%words.length;}
+  setTimeout(type,del?55:95);
+}
+setTimeout(type,1200);
+</script>
+</body>
+</html>
